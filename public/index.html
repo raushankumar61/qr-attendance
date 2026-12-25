@@ -1,102 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Attendance System - Faculty Dashboard</title>
-
-    <script src="https://unpkg.com/@supabase/supabase-js@2" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-    <header class="header">
-        <h1><strong>Dayananda Sagar College Of Engineering</strong></h1>
-        <h2><i class="fas fa-chalkboard-teacher"></i> Faculty Attendance Portal</h2>
-        <button type="button" class="logout-btn" id="logout-btn" title="Logout" aria-label="Logout">
-            <i class="fas fa-sign-out-alt"></i>
-            <span>Logout</span>
-        </button>
-    </header>
-
-    <main class="container">
-        <section class="admin-content" aria-label="Dashboard overview">
-            <div class="present-count-card" role="region" aria-labelledby="attendance-summary">
-                <h3 id="attendance-summary" class="sr-only">Attendance Summary</h3>
-                <div id="present-count" class="present-count" aria-label="Number of present students">0</div>
-                <div id="current-session-title" role="status" aria-live="polite">No Active Session</div>
-                <div class="present-students">
-                    <h3><i class="fas fa-users" aria-hidden="true"></i> Present Students</h3>
-                    <ul id="present-students-list" role="list" aria-label="List of students currently present">
-                        <li class="no-students-message">No students present yet</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="qr-section" role="region" aria-labelledby="qr-section-title">
-                <h3 id="qr-section-title">
-                    <i class="fas fa-qrcode" aria-hidden="true"></i> QR Code for Attendance
-                </h3>
-                <div id="qr-code-container"
-                     aria-label="QR code display area"
-                     role="img"
-                     aria-describedby="qr-instruction">
-                    <p class="qr-placeholder">Start a session to generate QR code</p>
-                </div>
-                <div id="qr-instruction" class="qr-instruction">
-                    Students scan this QR code to mark their attendance
-                </div>
-            </div>
-        </section>
-
-        <section class="action-buttons" aria-label="Main actions">
-            <button type="button" class="add-manually-btn fresh-btn" id="start-session-btn">
-                <i class="fas fa-play" aria-hidden="true"></i>
-                <span>Start New Session</span>
-            </button>
-
-            <button type="button" class="add-manually-btn" id="add-manually-btn" title="Add Student Manually">
-                <i class="fas fa-user-plus"></i>
-                Add Manually
-            </button>
-
-            <button type="button" class="add-manually-btn" id="manage-students-btn">
-                <i class="fas fa-users" aria-hidden="true"></i>
-                <span>Manage Students</span>
-            </button>
-
-            <button type="button" class="add-manually-btn" id="session-history-btn" title="View Session History">
-                <i class="fas fa-history"></i>
-                Session History
-            </button>
-
-            <button type="button" class="add-manually-btn export-btn" id="export-attendance-btn">
-                <i class="fas fa-file-csv" aria-hidden="true"></i>
-                <span>Export Attendance</span>
-            </button>
-
-            <button type="button" class="add-manually-btn" id="statistics-btn">
-                <i class="fas fa-chart-bar" aria-hidden="true"></i>
-                <span>View Statistics</span>
-            </button>
-
-            <button type="button" class="add-manually-btn" id="manage-courses-btn" title="Manage Courses">
-                <i class="fas fa-book"></i>
-                Manage Courses
-            </button>
-
-            <button type="button" class="add-manually-btn" id="refresh-data-btn">
-                <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                <span>Refresh Data</span>
-            </button>
-        </section>
-    </main>
-
-    <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faculty Dashboard</title><link rel="stylesheet" href="style.css"></head><body data-page="dashboard"><main><h1>Faculty Dashboard</h1>
+<button id="logout">Log out</button>
+<section><h2>Session</h2><form id="start"><input name="title" placeholder="Session name" required><select name="course"></select><button>Start</button></form>
+<select id="sessions"></select><button id="toggle">Close / reopen</button><button id="del">Delete</button></section>
+<section><h2 id="state">No session</h2><canvas id="qr"></canvas>
+<h3>Present: <span id="count">0</span></h3><ul id="present"></ul>
+<form id="manual"><input name="usn" placeholder="Add by USN" required><button>Add</button></form><button id="export">Export CSV</button></section>
+<section><h2>Students and courses</h2><form id="student"><input name="usn" placeholder="USN" required><input name="name" placeholder="Name" required><button>Add student</button></form>
+<form id="remove"><input name="usn" placeholder="USN to delete" required><button>Delete student</button></form>
+<form id="course"><input name="code" placeholder="Course code" required><input name="name" placeholder="Course name" required><button>Add course</button></form></section>
+<p id="msg" role="status"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
