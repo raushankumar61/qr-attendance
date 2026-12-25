@@ -83,11 +83,14 @@ const pages = {
 
     async function loadAttendance() {
       rows = current ? check(await db.from('attendance').select('usn, marked_at, students(name)')
-        .eq('session_id', current.id).order('marked_at')) : [];
+        .eq('session_id', current.id).order('usn')) : [];
       $('count').textContent = rows.length;
       $('present').replaceChildren(...rows.map(r => {
         const li = document.createElement('li'), x = document.createElement('button');
-        li.textContent = `${r.students.name} (${r.usn})`; // textContent prevents script injection
+        const who = document.createElement('button');
+        who.textContent = r.usn;
+        who.dataset.usn = r.usn;
+        li.append(who, r.students.name); // text nodes prevent script injection
         x.textContent = 'Remove';
         x.onclick = run(async () => {
           check(await db.from('attendance').delete().eq('session_id', current.id).eq('usn', r.usn));
@@ -99,18 +102,31 @@ const pages = {
     }
 
     async function drawQR() {
-      const s = current;
-      $('qr').hidden = !s?.is_open;
-      if (!s?.is_open) return;
+      const s = current, open = isOpen(s);
+      $('qr').hidden = !open;
+      if (!open) return;
       const token = check(await db.rpc('qr_token', { p_session: s.id }));
       new QRious({ element: $('qr'), size: 300,
         value: `${location.origin}/student?s=${s.id}&t=${token}` });
     }
 
+    const isOpen = s => !!s?.is_open && new Date(s.ends_at) > Date.now();
+    let wasOpen = false;
+    function tick() {
+      const open = isOpen(current);
+      const left = open ? Math.floor((new Date(current.ends_at) - Date.now()) / 1000) : 0;
+      $('timer').textContent = open ? `Closes automatically in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '';
+      $('state').textContent = current ? `${current.title} (${open ? 'open' : 'closed'})` : 'No session';
+      if (wasOpen && !open) $('qr').hidden = true;
+      wasOpen = open;
+    }
+    setInterval(tick, 1000);
+
     async function select(id) {
       current = list.find(s => s.id === id);
       if (current) $('sessions').value = current.id;
-      $('state').textContent = current ? `${current.title} (${current.is_open ? 'open' : 'closed'})` : 'No session';
+      wasOpen = false;
+      tick();
       clearInterval(timer);
       if (channel) db.removeChannel(channel);
       if (current) {
@@ -134,7 +150,7 @@ const pages = {
     });
     on('toggle', async () => {
       const s = need();
-      check(await db.from('sessions').update({ is_open: !s.is_open }).eq('id', s.id));
+      check(await db.from('sessions').update({ is_open: !isOpen(s) }).eq('id', s.id));
       await loadSessions(s.id);
     });
     on('del', async () => {
@@ -158,7 +174,8 @@ const pages = {
       if (!found.length) throw new Error('USN not found');
     });
     submit('course', async f => {
-      check(await db.from('courses').insert({ code: f.code.toUpperCase(), name: f.name }));
+      check(await db.from('courses').upsert({ code: f.code.toUpperCase(), name: f.name,
+        start_time: f.start_time || null, duration_min: Number(f.duration) }, { onConflict: 'code' }));
       await loadCourses();
     });
     on('export', async () => {

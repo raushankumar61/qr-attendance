@@ -39,7 +39,7 @@ if (document.body.dataset.page === 'dashboard') {
   function people() {
     const term = $('find').value.toLowerCase();
     $('people').replaceChildren(...data.students.filter(s => `${s.name} ${s.usn}`.toLowerCase().includes(term))
-      .map(s => el('li', {}, `${s.name} (${s.usn}) `, remove('students', 'usn', s.usn, `Delete ${s.name} and their attendance?`))));
+      .map(s => el('li', {}, el('button', { type: 'button', className: 'small', textContent: s.usn, onclick: () => run(() => showStudent(s.usn))() }), ` ${s.name} `, remove('students', 'usn', s.usn, `Delete ${s.name} and their attendance?`))));
   }
   async function exportSession(s) {
     const rows = check(await db.from('attendance').select('usn, marked_at, students(name)').eq('session_id', s.id).order('marked_at'));
@@ -47,14 +47,14 @@ if (document.body.dataset.page === 'dashboard') {
   }
   async function load() {
     const [students, courses, history] = (await Promise.all([
-      db.from('students').select('usn, name').order('name'),
+      db.from('students').select('usn, name').order('usn'),
       db.from('courses').select().order('name'),
       db.from('sessions').select('*, courses(code), attendance(count)').order('created_at', { ascending: false })
     ])).map(check);
     data = { students, courses, history };
     stats(); people();
     $('usns').replaceChildren(...students.map(s => el('option', { value: s.usn, label: s.name })));
-    $('courses').replaceChildren(...courses.map(c => el('li', {}, `${c.code} - ${c.name} `,
+    $('courses').replaceChildren(...courses.map(c => el('li', {}, `${c.code} - ${c.name}, ${c.start_time ? `starts ${c.start_time.slice(0, 5)}, ` : ''}${c.duration_min} min `,
       remove('courses', 'id', c.id, `Delete course ${c.code}?`))));
     $('history').replaceChildren(...history.map(s => el('li', {},
       `${s.title} ${s.courses?.code ?? ''}, ${new Date(s.created_at).toLocaleString()}: ${s.attendance[0].count} present `,
