@@ -13,4 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: psql -v ON_ERROR_STOP=1 -f tests/stub.sql -f supabase/schema.sql -f supabase/upgrade.sql -f supabase/security.sql -f tests/rules.sql
-      - run: node --check public/app.js && node --check public/extras.js
+      - run: node --check public/app.js && node --check public/extras.js && node --check public/nav.js

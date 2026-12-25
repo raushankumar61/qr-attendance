@@ -25,14 +25,6 @@ button:disabled{opacity:.55;cursor:wait}
 [data-page=student] main,[data-page=login] main{padding-top:8vh;text-align:center}
 #mark input{text-transform:uppercase;text-align:center;font-size:1.4rem;letter-spacing:.08em;min-height:60px}
 
-/* Dashboard */
-[data-page=dashboard] main{max-width:1040px;display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr)}
-[data-page=dashboard] h1{margin:0}
-#logout{width:auto;justify-self:start}
-#sessions{margin:16px 0 8px}
-#toggle,#del{width:calc(50% - 4px)}
-#del{float:right}
-section form+form{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
 #state{text-align:center}
 #qr{display:block;margin:auto;width:100%;max-width:340px;height:auto!important;background:#fff;padding:12px;border:2px solid var(--ink);border-radius:12px}
 #count{display:inline-block;min-width:2.2em;padding:0 8px;background:var(--green);color:#fff;border-radius:99px;text-align:center}
@@ -44,18 +36,31 @@ section form+form{margin-top:20px;padding-top:20px;border-top:1px solid var(--ru
 #present li::before{content:counter(roll);min-width:36px;align-self:stretch;display:grid;align-items:center;border-right:2px solid var(--red)}
 #present button{width:auto;min-height:32px;margin-left:auto;padding:2px 10px;background:transparent;color:var(--red);border-color:transparent}
 
-@media(min-width:860px){
-  [data-page=dashboard] main{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr}
-  [data-page=dashboard] h1{grid-column:1;grid-row:1}
-  #logout{grid-column:2;grid-row:1;justify-self:end}
-  main>section:nth-of-type(1){grid-column:1;grid-row:2}
-  main>section:nth-of-type(2){grid-column:2;grid-row:2/span 2}
-  main>section:nth-of-type(3){grid-column:1;grid-row:3}
-}
-label.check{display:flex;gap:8px;align-items:center;text-align:left}
-label.check input{width:20px;min-height:20px}
-#report{padding-left:0;list-style:none}#report li{padding:6px 0;border-bottom:1px solid var(--rule)}#report li.low{color:var(--red);font-weight:600}
-#more{grid-column:1/-1}#more ul{list-style:none;padding:0;max-height:300px;overflow-y:auto}
-#more li{padding:8px 0;border-bottom:1px solid var(--rule)}
+
+/* Dashboard shell */
+[data-page=dashboard]{padding:0}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--rule)}
+header h1{margin:0;font-size:1.4rem;flex:1}header button{width:auto}
+nav{position:fixed;z-index:3;inset:0 auto 0 0;width:230px;display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--ink);color:#fff;transform:translateX(-100%);visibility:hidden}
+body.open nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0006}
+nav strong{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin-bottom:12px}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px}
+nav a[aria-current]{background:var(--green);font-weight:600}
+#logout{margin-top:auto;color:#fff;border-color:#fff}
+[data-page=dashboard] main{max-width:1000px;padding:16px}
+.view{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.row{display:flex;gap:8px;margin-top:10px}
+#sessions{margin-top:20px}
+.list{list-style:none;padding:0;max-height:420px;overflow-y:auto}
+.list li{padding:8px 0;border-bottom:1px solid var(--rule)}.list li.low{color:var(--red);font-weight:600}
+label.check{display:flex;gap:8px;align-items:center}label.check input{width:20px;min-height:20px}
 button.small{width:auto;min-height:32px;padding:2px 10px;margin-left:8px}
 #forgot{background:none;border:0;color:var(--green)}
+#stats{margin:0 0 12px;font-weight:600}
+@media(min-width:860px){
+  nav{transform:none;visibility:visible}body.open nav{box-shadow:none}
+  #menu{display:none}
+  header,[data-page=dashboard] main{margin-left:230px}
+  .view{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}
+}
+section form+form{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}

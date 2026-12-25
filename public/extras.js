@@ -23,18 +23,6 @@ if (document.body.dataset.page === 'login') {
 }
 
 if (document.body.dataset.page === 'dashboard') {
-  const more = el('section', { id: 'more' },
-    el('h2', { textContent: 'Overview' }), el('p', { id: 'stats' }),
-    el('button', { id: 'refresh', textContent: 'Refresh data' }),
-    el('button', { id: 'copy', textContent: 'Copy student link' }),
-    el('h3', { textContent: 'Session history' }), el('ul', { id: 'history' }),
-    el('h3', { textContent: 'Students' }), el('input', { id: 'find', placeholder: 'Search name or USN' }), el('ul', { id: 'people' }),
-    el('h3', { textContent: 'Courses' }), el('ul', { id: 'courses' }),
-    el('datalist', { id: 'usns' }));
-  $('msg').before(more);
-  $('manual').usn.setAttribute('list', 'usns');
-  $('manual').usn.placeholder = 'Add by name or USN';
-
   let data = { students: [], courses: [], history: [] };
   const button = (text, fn) => el('button', { type: 'button', className: 'small', textContent: text, onclick: run(fn) });
   const remove = (table, column, value, question) => button('Delete', async () => {
@@ -70,7 +58,7 @@ if (document.body.dataset.page === 'dashboard') {
       remove('courses', 'id', c.id, `Delete course ${c.code}?`))));
     $('history').replaceChildren(...history.map(s => el('li', {},
       `${s.title} ${s.courses?.code ?? ''}, ${new Date(s.created_at).toLocaleString()}: ${s.attendance[0].count} present `,
-      button('Open', () => { $('sessions').value = s.id; $('sessions').dispatchEvent(new Event('change')); scrollTo(0, 0); }),
+      button('Open', () => { $('sessions').value = s.id; $('sessions').dispatchEvent(new Event('change')); location.hash = 'attendance'; }),
       button('Export', () => exportSession(s)))));
   }
 
