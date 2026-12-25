@@ -52,3 +52,10 @@ section form+form{margin-top:20px;padding-top:20px;border-top:1px solid var(--ru
   main>section:nth-of-type(2){grid-column:2;grid-row:2/span 2}
   main>section:nth-of-type(3){grid-column:1;grid-row:3}
 }
+label.check{display:flex;gap:8px;align-items:center;text-align:left}
+label.check input{width:20px;min-height:20px}
+#report{padding-left:0;list-style:none}#report li{padding:6px 0;border-bottom:1px solid var(--rule)}#report li.low{color:var(--red);font-weight:600}
+#more{grid-column:1/-1}#more ul{list-style:none;padding:0;max-height:300px;overflow-y:auto}
+#more li{padding:8px 0;border-bottom:1px solid var(--rule)}
+button.small{width:auto;min-height:32px;padding:2px 10px;margin-left:8px}
+#forgot{background:none;border:0;color:var(--green)}

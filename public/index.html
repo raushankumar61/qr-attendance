@@ -1,15 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Faculty Dashboard</title><link rel="stylesheet" href="style.css"></head><body data-page="dashboard"><main><h1>Faculty Dashboard</h1>
 <button id="logout">Log out</button>
-<section><h2>Session</h2><form id="start"><input name="title" placeholder="Session name" required><select name="course"></select><button>Start</button></form>
+<section><h2>Session</h2><form id="start"><input name="title" placeholder="Session name" required><select name="course"></select><label class="check"><input type="checkbox" name="geo">Require students to be near me</label><label class="check"><input type="checkbox" name="google">Require college Google sign-in</label><label class="check"><input type="checkbox" name="network">Require the same Wi-Fi as me</label><button>Start</button></form>
 <select id="sessions"></select><button id="toggle">Close / reopen</button><button id="del">Delete</button></section>
 <section><h2 id="state">No session</h2><canvas id="qr"></canvas>
 <h3>Present: <span id="count">0</span></h3><ul id="present"></ul>
 <form id="manual"><input name="usn" placeholder="Add by USN" required><button>Add</button></form><button id="export">Export CSV</button></section>
-<section><h2>Students and courses</h2><form id="student"><input name="usn" placeholder="USN" required><input name="name" placeholder="Name" required><button>Add student</button></form>
+<section><h2>Students and courses</h2><form id="student"><input name="usn" placeholder="USN" required><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="College email (for Google sign-in)"><button>Add student</button></form>
 <form id="remove"><input name="usn" placeholder="USN to delete" required><button>Delete student</button></form>
-<form id="course"><input name="code" placeholder="Course code" required><input name="name" placeholder="Course name" required><button>Add course</button></form></section>
+<form id="reset"><input name="usn" placeholder="USN whose phone changed" required><button>Reset device</button></form>
+<form id="course"><input name="code" placeholder="Course code" required><input name="name" placeholder="Course name" required><button>Add course</button></form>
+<h3>Bulk import</h3><label>CSV file with columns usn,name,email <input id="import" type="file" accept=".csv"></label>
+<h3>Attendance report</h3><select id="reportCourse" aria-label="Course for report"></select><button id="report-btn">Show and download report</button><ul id="report"></ul></section>
 <p id="msg" role="status"></p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<script src="config.js"></script><script src="app.js"></script><script src="extras.js"></script></body></html>
